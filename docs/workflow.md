@@ -58,8 +58,6 @@ To switch branches, you either type or select a branch from the Config window.
 
 Lastly (and importantly), the destinatiomn/source of pushing and pulling operations are decided by your branch, repository, and the attribute metadata on each script. Pulled scripts have easily-removable metadata attributes storing the path and repository just so that they can be pushed to the correct corresponding script even if they are moved. Scripts without these attributes are just organized automatically by their absolute path in Studio.
 
-> For more information on pushing, pulling, and branches, visit the dedicated <button class="nav-guide" style="color: var(--theme-accent);" data-highlight-pages="plugin-setup">Plugin Setup</button> page.
-
 ## Working with Branches
 
 As earlier stated, GitSync facilitates branch creation and branch switching. Unlike Git's branch-switching mechanism, GitSync does not automatically change the code in all of your scripts.
@@ -69,6 +67,8 @@ Rather, the Repository Viewer will display the contents of the current branch ac
 The plugin leaves pull request, review, and other merge behavior to GitHub, since the GitHub site's existing merge/PR interface already makes these potentially complex operations very efficient to work with.
 
 So you cannot open pull requests or merge branches remotely. And, you cannot create or otherwise handle local branches. They don't exist. As we established, GitSync is *not* a copy of Git adapted to Roblox Studio: there is no real local repository.
+
+> For more information on pushing, pulling, and branches, look into the <button class="nav-guide" style="color: var(--theme-accent);" data-highlight-pages="pushing pulling branches repository-viewer">Features</button> section.
 
 ## Collaboration
 
