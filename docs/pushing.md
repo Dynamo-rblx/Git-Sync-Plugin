@@ -34,7 +34,7 @@ Open the plugin's Config window. There should be a list displayed of the branche
 
 Click on the text that matches the branch you want to push to, and your current target branch (displayed in the text-box near the top of the config window) should switch.
 
-## How GitSync Handles Filepaths
+## Filepaths and Metadata
 
 Primarily, GitSync use an attribute, `GitSyncPath`, that is assigned to every script that is included in one of the plugin's pull operations. The attribute preserves the remote destination of imported scripts for pushing in case the Instance gets moved in Studio.
 
@@ -44,22 +44,18 @@ Script or not, Instances that are ancestors of the target script are stored as d
 - `Workspace > ModuleScript_Name.lua`
 - `Workspace > ModuleScript_Name > Script_Name.lua`
 
-There is another attribute, called `GitSyncRepository`
+There is another attribute, called `GitSyncRepository`, that is also assigned to scripts. This attribute tracks what repository the script belongs to. Scripts that belong to different repositories than the target repository are skipped during pushing.
 
-<!-- Explain that GitSyncPath preserves an imported script's remote destination, including after the instance moves within Studio. -->
+For pushing, the plugin gets the current source of each script from Studio's script editor. It also uses metadata in the form of comments at the top of the file that track the script class and the run context. (`-- @ScriptType: CLASSNAME` and `-- @RunContext: RUN_CONTEXT_NUMBER`). These tags get removed automatically on import to Studio.
 
-<!-- Explain the fallback for scripts without a saved path: their Studio hierarchy plus .lua, such as ServerScriptService/Main.lua. -->
+## Pushing the Code
 
-<!-- Explain that scripts linked through GitSyncRepository to a different repository are skipped. Link to Troubleshooting for inspecting or deliberately changing these attributes. -->
+To push scripts, you need to open the Menu window. The "up arrow" button is the push button, but before you click it you need to select scripts.
 
-## Push and Confirm
+As described earlier in the "Selecting Scripts to Push" section, you can choose Scripts, ModuleScripts, and LocalScripts by selecting them directly or selecting their ancestors in the Roblox Studio Explorer widget. Your currently selected scripts should appear in the Menu window.
 
-<!-- Walk through clicking Push Selected, reviewing the confirmation, and checking the result in Output or on GitHub. Explain that an existing remote file at the destination can be overwritten. -->
+Once you're satisfied, click the push button and click "confirm."
 
-<!-- Describe the commit behavior actually shipped: the currently uploaded implementation creates a separate commit for each script. Update this description if batch pushing is implemented before release. -->
+GitSync does batch pushing, and it either uploads or updates/overwrites files in the remote repository. The operation is immediately reversible via `git revert HEAD` if it comes down to it.
 
-## Script Source and Metadata
-
-<!-- Explain that pushing reads the current source from Studio's script editor. Cover the ScriptType and RunContext metadata GitSync adds to remote source files and uses when pulling. -->
-
-<!-- Link to Pulling for the reverse operation and Troubleshooting for failed pushes. -->
+If you have issues, check out <button class="nav-guide" style="color: var(--theme-accent);" data-highlight-pages="troubleshooting">Troubleshooting</button>.
