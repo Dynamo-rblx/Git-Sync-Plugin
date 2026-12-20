@@ -1,35 +1,93 @@
 ## Before We Start
 
-> To use this plugin, you need to have an account on GitHub. If you don't, then make one.
+This guide also assumes you:
+
+- Have created a Roblox place
+
+- Have at least 1 script in your place
+
+To use this plugin, you need to have an account on GitHub. If you don't, then make one.
+
+<a href="https://docs.github.com/en/account-and-profile/how-tos/account-management/creating-an-account-on-github" target="_blank" rel="noopener noreferrer">Here</a></b> is the link to GitHub's own page on that.
+
+You'll also want to have the plugin installed. You can do that <b><a href="https://create.roblox.com/store/asset/138677233030370/GitSync" target="_blank" rel="noopener noreferrer">here</a></b>.
+
+You'll want to ensure the plugin is enabled for your particular place. If it's not, toggle it in Studio's "Plugins" menu.
+
+Make sure to allow the plugin its requested capabilities.                              
+
+<!-- STEPS
+    Assuming you have:
+    >> Created a Roblox place
+    >> Created a GitHub Account
+    >> Installed the plugin
+    >> Created at least 1 script in your place
+
+    (1) - Create a classic token with TODO* permissions and paste it into the Menu window's middle textbox
+
+        *[ Fill in specific permissions later]
+
+    (2) - Copy the username/repository-name part of your target repository and paste it into the Menu window's top textbox
+
+    (3) - Customize config options ("Print Output")
+
+    (4) -  Verify that the plugin is connected (Load branch list and/or repository viewer)
+ -->
+
+## Obtaining a Token
+
+GitSync uses GitHub's classic tokens. Essentially they are a way to allow external apps to interact with your GitHub account on a specified level. We don't need to go into detail on what they do.
+
+In this case, we want the token to have [PLACEHOLDER COMMA SEPARATED LIST] capabilities.
+
+To create a token, sign in to [GitHub](https://github.com), click on your profile picture, and select "Settings" from the dropdown.
+
+At the bottom of the settings sidebar, there is the "Developer Settings" button. Click on it.
+
+From there, click the button to start creating a token, and make sure you're making a classic token.
+
+> The expiration date for your token can be whatever you'd like.
 >
-> <a href="https://docs.github.com/en/account-and-profile/how-tos/account-management/creating-an-account-on-github" target="_blank" rel="noopener noreferrer">Here</a></b> is the link to GitHub's own page on that.
+> Shorter is usually safer, because it's less likely to do harm if it falls into the wrong hands. On the topic of safety, make sure to keep your token private, even when reporting bugs: if one bad actor gets a hold of an active token, it might be wraps.
+>
+> When your token expires, you will need to create a new one and replace it in the plugin for the plugin to remain functional. 
 
-## Prepare a GitHub Repository
+Regarding capabilities, check off [PLACEHOLDER].
 
-<!-- Explain creating or choosing a repository and obtaining its Owner/Repository identifier. Give an example such as Dynamo-rblx/Git-Sync-Plugin. -->
+After this configuration, you can finish creating the token. You can only see your token once, so copy it.
 
-<!-- Cover the difference between an existing repository and an empty one. Explain that an initial push is needed before creating additional branches in an empty repository. -->
+Once you've copied your token, open the plugin's Menu window in Studio and paste it in the middle text-box. Also known as the one that says "token" somewhere on it.
 
-## Create a Personal Access Token
+The field is replaced with stars after you enter it, so don't stress too much here about confidentiality. Clicking the text-box will let you edit your input just fine.
 
-<!-- Give the steps for creating the supported classic GitHub token with the repo scope. Cover expiration and the permissions needed for the intended repository. Link to GitHub's token documentation. -->
+Done? Wonderful.
 
-<!-- Tell users to keep the token private and exclude it from screenshots and bug reports. -->
+## Adding the Repository
 
-## Connect GitSync
+Above the token text-box, there is a textbox for your repository information.
 
-<!-- Explain entering Owner/Repository and the token in the Menu panel, then choosing the branch in Config. Explain that settings persist across Studio sessions. -->
+If you go to the webpage of the repository you want to connect, it will say something like `https://github.com/username/repository-name`.
 
-<!-- Explain that the repository and token fields are masked when not being edited; clicking a field reveals its current value. -->
+The `username/repository-name` is what we need. Copy it and paste it into the repository text-box.
+
+The same logic from the token box applies here regarding masked input for confidentiality.
+
+## Plugin Configuration
+
+GitSync is just bursting at the seams with customizability. It has a whopping <b>1</b> setting!
+
+That's right! One whole setting!
+
+It's called "Print Output," and it's toggleable.
+
+When this setting is "off," the plugin prints errors only.
 
 ## Final Checks
 
-Once you think you've got everything set, it's not hard to test and make sure. The two best things to do are to open the Repository Viewer and to load the branch list.
+Once you believe you're set, you've got a few ways to verify:
 
-When you open the Repository Viewer, you should see the files according to the latest commit on your current branch.
+- You can open the repository viewer by clicking the folder-looking button in the Menu window. If your repository contents load, you're ok.
 
-If either of these tests fails, try the methods in <button class="nav-guide" style="color: var(--theme-accent);" data-highlight-pages="troubleshooting">Troubleshooting</button> or contact *Roller_Bott* on DevForum directly (DM or post reply).
+- You can use the "load branches" button in the config window. If your repositories branches load in the window, you're all good!
 
-<!-- Explain opening Repository Viewer and loading the branch list. Describe what users should expect for an existing repository versus an empty one. -->
-
-<!-- Link to Troubleshooting if access fails, and to Pushing and Pulling for the first operation. -->
+If one of these tests fails, try the methods in <button class="nav-guide" style="color: var(--theme-accent);" data-highlight-pages="troubleshooting">Troubleshooting</button>

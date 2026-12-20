@@ -1,3 +1,5 @@
+<!-- Cover the difference between an existing repository and an empty one. Explain that an initial push is needed before creating additional branches in an empty repository. -->
+
 ## Push Scripts to GitHub
 
 <!-- Define pushing: uploading selected Studio scripts to the configured repository and branch, creating or updating their remote files. State the required setup and write access. -->

@@ -10,7 +10,7 @@ I present to you…
 
 <!-- This plugin is relatively intuitive, but I have also created a guide if you need it. -->
 
-GitSync is a free, open-source Roblox plugin. It allows scripters, aspiring scripters, and script users to store their work on an easily accessible cloud-based GitHub repository!
+GitSync is a free, open-source Roblox plugin. Install it <b><a href="https://create.roblox.com/store/asset/138677233030370/GitSync" target="_blank" rel="noopener noreferrer">here</a></b>. It allows scripters, aspiring scripters, and script users to store their work on an easily accessible cloud-based GitHub repository!
 
 The plugin enables Roblox developers to upload and update scripts via **push**, import remote repository directories or overwrite selected scripts via **pull**, **browse** remote repository files, and create and work with **branches**. If you're curious about the specifics, you can check out the pages under the <button class="nav-guide" style="color: var(--theme-accent);" data-highlight-pages="pushing pulling branches repository-viewer">Features</button> section in the navigation bar.
 
@@ -23,8 +23,6 @@ You're right about that. If that spiel piqued your interest, I hope you'll enjoy
 The next page is <button class="nav-guide" style="color: var(--theme-accent);" data-highlight-pages="workflow">Workflow</button>, which is the first page in the <button class="nav-guide" style="color: var(--theme-accent);" data-highlight-pages="menu config info plugin-setup workflow">Getting Started</button> section of the docs. That should satisfy you.
 
 If it doesn't, you should let me know.
-
-<!-- Link to Workflow for background and Plugin Setup for installation and authentication. Give returning users direct links to the feature pages. -->
 
 ## "Wow so cool! How can I learn more?"
 
