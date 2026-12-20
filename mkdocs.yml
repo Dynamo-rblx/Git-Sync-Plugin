@@ -23,7 +23,6 @@ nav:
   - Features: # Cover each by itself in an organized way separate from the plugin panel organization
     - Pushing: pushing.md
     - Pulling: pulling.md # Both types
-    - Branches: branches.md
     - Repository Viewer: repository-viewer.md # Talk more about previews and the specific buttons etc.
     - More Features: more-features.md
   - Community:
