@@ -22,8 +22,8 @@ nav:
     - Plugin Setup: plugin-setup.md # Cover installing and getting a token
   - Features: # Cover each by itself in an organized way separate from the plugin panel organization
     - Pushing: pushing.md
-    - Pulling: pulling.md # Both types
     - Repository Viewer: repository-viewer.md # Talk more about previews and the specific buttons etc.
+    - Pulling: pulling.md # Both types
     - More Features: more-features.md
   - Community:
     - Version Compare: version-compare.md
