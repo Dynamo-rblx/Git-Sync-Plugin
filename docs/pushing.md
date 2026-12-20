@@ -1,20 +1,50 @@
-<!-- Cover the difference between an existing repository and an empty one. Explain that an initial push is needed before creating additional branches in an empty repository. -->
 
-## Push Scripts to GitHub
+<!-- STEPS
+    Assuming you have:
+    >> Set up the plugin in your desired Roblox place
 
-<!-- Define pushing: uploading selected Studio scripts to the configured repository and branch, creating or updating their remote files. State the required setup and write access. -->
+    (1) - How to select scripts to push
 
-## Choose What to Push
+    (2) - How to select branch to push to
 
-<!-- Explain selecting Script, LocalScript, and ModuleScript instances, or selecting ancestors to include their descendant scripts. Explain checking the Menu's selection list before proceeding. -->
+    (3) - How GitSync assigns/handles filepaths
 
-<!-- Clarify that selecting a model includes its scripts; it does not upload the model's geometry or general properties. -->
+    (4) - How to push your selected code
+ -->
 
-## Choose the Repository and Branch
+## A Quick Note
 
-<!-- Explain checking the Menu's repository setting and Config's branch setting. Link to Plugin Setup and Branches. -->
+I'm assuming you've already set up your plugin, have your desired repository set, and have your desired Roblox place open.
 
-## How File Paths Are Chosen
+If this is not true of you, work through the steps described in <button class="nav-guide" style="color: var(--theme-accent);" data-highlight-pages="plugin-setup">Plugin Setup</button>.
+
+If you have questions on what pushing even is, read up on it on the <button class="nav-guide" style="color: var(--theme-accent);" data-highlight-pages="workflow">Workflow</button> page.
+
+## Selecting Scripts to Push
+
+If your plugin is set up correctly, scripts that you select in Roblox's `Explorer` widget should appear in the plugin's Menu window.
+
+Further, if a descendant of a selected Instance is a script, that will be selected by the plugin as well.
+
+`Script`, `LocalScript`, and `ModuleScript` Instances are what the plugin tracks. Selecting another Instance like a `Model` will include its descendants who fit into one of these 3 aforementioned class categories, but otherwise the data will be almost completely omitted (used only to maintain structure).
+
+## Selecting a Branch to Push to
+
+Open the plugin's Config window. There should be a list displayed of the branches living in your desired repository. If not, click the "load branches" button.
+
+Click on the text that matches the branch you want to push to, and your current target branch (displayed in the text-box near the top of the config window) should switch.
+
+## How GitSync Handles Filepaths
+
+Primarily, GitSync use an attribute, `GitSyncPath`, that is assigned to every script that is included in one of the plugin's pull operations. The attribute preserves the remote destination of imported scripts for pushing in case the Instance gets moved in Studio.
+
+When that attribute isn't present, the plugin falls back to the Roblox Studio hierarchy, and files are stored as `SERVICE_ANCESTOR/PATH_TO_MY_SCRIPT.lua`.
+
+Script or not, Instances that are ancestors of the target script are stored as directories in GitHub. So pushing a `ModuleScript` with a `Script` child and `Workspace` parent would be structured in the target repository as these files:
+- `Workspace > ModuleScript_Name.lua`
+- `Workspace > ModuleScript_Name > Script_Name.lua`
+
+There is another attribute, called `GitSyncRepository`
 
 <!-- Explain that GitSyncPath preserves an imported script's remote destination, including after the instance moves within Studio. -->
 

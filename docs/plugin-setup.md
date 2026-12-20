@@ -91,3 +91,5 @@ Once you believe you're set, you've got a few ways to verify:
 - You can use the "load branches" button in the config window. If your repositories branches load in the window, you're all good!
 
 If one of these tests fails, try the methods in <button class="nav-guide" style="color: var(--theme-accent);" data-highlight-pages="troubleshooting">Troubleshooting</button>
+
+This setup is stored safely within Roblox, and your inputs persist across sessions.
