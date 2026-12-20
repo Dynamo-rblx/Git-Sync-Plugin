@@ -23,9 +23,7 @@ Make sure to allow the plugin its requested capabilities.
     >> Installed the plugin
     >> Created at least 1 script in your place
 
-    (1) - Create a classic token with TODO* permissions and paste it into the Menu window's middle textbox
-
-        *[ Fill in specific permissions later]
+    (1) - Create a classic token with public_repo/repo permissions and paste it into the Menu window's middle textbox
 
     (2) - Copy the username/repository-name part of your target repository and paste it into the Menu window's top textbox
 
@@ -38,13 +36,13 @@ Make sure to allow the plugin its requested capabilities.
 
 GitSync uses GitHub's classic tokens. Essentially they are a way to allow external apps to interact with your GitHub account on a specified level. We don't need to go into detail on what they do.
 
-In this case, we want the token to have [PLACEHOLDER COMMA SEPARATED LIST] capabilities.
+In this case, we want the token to have either `repo` (includes private repository access) or `public_repo` (public repositories only) capabilities.
 
 To create a token, sign in to [GitHub](https://github.com), click on your profile picture, and select "Settings" from the dropdown.
 
 At the bottom of the settings sidebar, there is the "Developer Settings" button. Click on it.
 
-From there, click the button to start creating a token, and make sure you're making a classic token.
+From there, click the "Personal access tokens" dropdown and start creating a token by clicking "tokens (classic)" and clicking "Generate new token." Choose the classic option again from there.
 
 > The expiration date for your token can be whatever you'd like.
 >
@@ -52,7 +50,11 @@ From there, click the button to start creating a token, and make sure you're mak
 >
 > When your token expires, you will need to create a new one and replace it in the plugin for the plugin to remain functional. 
 
-Regarding capabilities, check off [PLACEHOLDER].
+Regarding capabilities, check off `repo` or `public_repo`. As a reminder:
+
+- `repo` includes private repository access
+
+- `public_repo` covers public repositories only
 
 After this configuration, you can finish creating the token. You can only see your token once, so copy it.
 
