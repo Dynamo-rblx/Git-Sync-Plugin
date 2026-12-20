@@ -17,21 +17,21 @@ There are 2 ways to pull from a repository using GitSync: "pull selected," and "
 
 And they have some major differences.
 
-**Pull Selected**
+> **Pull Selected**
+>
+> - The [PLACEHOLDER FIND WHICH SHAPE IT IS] button in the Menu window
+>
+> - Pulls existing selected scripts from GitHub
+>
+> - Overwrites current Studio source code
 
-- The [PLACEHOLDER FIND WHICH SHAPE IT IS] button in the Menu window
-
-- Pulls existing selected scripts from GitHub
-
-- Overwrites current Studio source code
-
-**Pull Directory**
-
-- The [PLACEHOLDER FIND WHAT SHAPE IT IS] button in the Repository Viewer window.
-
-- Pulls currently viewed directory in Repository Viewer from GitHub
-
-- Creates new Instances rather than overwriting script content
+> **Pull Directory**
+>
+> - The [PLACEHOLDER FIND WHAT SHAPE IT IS] button in the Repository Viewer window.
+>
+> - Pulls currently viewed directory in Repository Viewer from GitHub
+>
+> - Creates new Instances rather than overwriting script content
 
 ## Selecting Your Source
 
