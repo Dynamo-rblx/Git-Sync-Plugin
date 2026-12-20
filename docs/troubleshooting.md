@@ -1,5 +1,5 @@
 ## DEF CON 1
-> If nothing seems to work, message [Roller_Bott](https://devforum.roblox.com/u/roller_bott/) on DevForum or open a [GitHub Issue](https://github.com/Dynamo-rblx/Git-Sync-Plugin/issues)
+> If nothing seems to work, message <b><a href="https://devforum.roblox.com/u/roller_bott/" target="_blank" rel="noopener noreferrer">Roller_Bott</a></b> on DevForum or open a <b><a href="https://github.com/Dynamo-rblx/Git-Sync-Plugin/issues" target="_blank" rel="noopener noreferrer">GitHub Issue</a></b>
 
 ## Repository Access Error
 There are a few reasons this can happen. First you want to check your repository and token fields.

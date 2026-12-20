@@ -1,41 +1,51 @@
-(() => {
-  let timer;
+let timer;
+let activeTrigger = null; // 1. Track the currently highlighted trigger
 
-  function clearHighlights() {
-    document.querySelectorAll(".nav-highlight").forEach(link => {
-      link.classList.remove("nav-highlight");
-    });
-  }
+function clearHighlights() {
+  activeTrigger = null; // 2. Reset the active trigger when highlights clear
+  document
+    .querySelectorAll('.nav-highlight')
+    .forEach(link => link.classList.remove('nav-highlight'));
+}
 
-  document.addEventListener("click", event => {
-    const trigger = event.target.closest("[data-highlight-pages]");
-    if (!trigger) return;
+document.addEventListener('click', event => {
+  const trigger = event.target.closest('[data-highlight-pages]');
+  if (!trigger) return;
 
-    clearTimeout(timer);
-    clearHighlights();
+  const pages = new Set(trigger.dataset.highlightPages.trim().split(/\s+/));
+  const matchedLinks = [];
 
-    const pages = new Set(
-      trigger.dataset.highlightPages.trim().split(/\s+/)
-    );
-
-    document.querySelectorAll(
-      '[data-slot="sidebar-menu"] a[href]'
-    ).forEach(link => {
+  // Find all matching sidebar links first
+  document
+    .querySelectorAll('[data-slot="sidebar-menu"] a[href]')
+    .forEach(link => {
       const path = new URL(link.href).pathname;
-
-      // Support /pushing/, /pushing/index.html, and /pushing.html.
       const page = path
-        .replace(/\/index\.html$/, "/")
-        .replace(/\/$/, "")
-        .split("/")
+        .replace(/\/index\.html$/, '')
+        .replace(/\/$/, '')
+        .split('/')
         .pop()
-        .replace(/\.html$/, "");
+        .replace(/\.html$/, '');
 
       if (pages.has(page)) {
-        link.classList.add("nav-highlight");
+        matchedLinks.push(link);
       }
     });
 
-    timer = setTimeout(clearHighlights, 2000);
-  });
-})();
+  // 3. If this trigger is already active and only matches 1 page, navigate to it
+  if (activeTrigger === trigger && matchedLinks.length === 1) {
+    clearTimeout(timer);
+    clearHighlights();
+    window.location.href = matchedLinks[0].href;
+    return;
+  }
+
+  // Otherwise, run the normal highlight behavior
+  clearTimeout(timer);
+  clearHighlights();
+
+  activeTrigger = trigger; // 4. Save this trigger as active
+  matchedLinks.forEach(link => link.classList.add('nav-highlight'));
+
+  timer = setTimeout(clearHighlights, 2000);
+});

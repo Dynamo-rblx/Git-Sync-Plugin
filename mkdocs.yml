@@ -20,15 +20,12 @@ nav:
   - Getting started:
     - Workflow: workflow.md # Answer: "What is GitHub?" and "How is this related to the GitHub flow?"
     - Plugin Setup: plugin-setup.md # Cover installing and getting a token
-    - User Interface:
-      - Menu Panel: menu.md # Cover all buttons (including repository viewer buttons), all text boxes, and the scrolling frame
-      - Config Panel: config.md # Cover "print output" toggle, "load branch list" button, text boxes, creating branches, and the fact that no branches show if the repository is empty or not found
-      - Info Panel: info.md # Briefly cover the documentation, repository, and asset store links. (The field guide link will be replaced with a devforum post with the readthedocs link)
   - Features: # Cover each by itself in an organized way separate from the plugin panel organization
     - Pushing: pushing.md
     - Pulling: pulling.md # Both types
     - Branches: branches.md
     - Repository Viewer: repository-viewer.md # Talk more about previews and the specific buttons etc.
+    - More Features: more-features.md
   - Community:
     - Version Compare: version-compare.md
     - Troubleshooting: troubleshooting.md # Help with common issues

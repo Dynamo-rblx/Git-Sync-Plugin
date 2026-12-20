@@ -1,6 +1,8 @@
-## Install GitSync
+## Before We Start
 
-<!-- Link to the official Creator Store listing. Explain installing the plugin and finding its Menu, Config, and Info toolbar buttons. Include a screenshot if useful. -->
+> To use this plugin, you need to have an account on GitHub. If you don't, then make one.
+>
+> <a href="https://docs.github.com/en/account-and-profile/how-tos/account-management/creating-an-account-on-github" target="_blank" rel="noopener noreferrer">Here</a></b> is the link to GitHub's own page on that.
 
 ## Prepare a GitHub Repository
 
@@ -20,7 +22,7 @@
 
 <!-- Explain that the repository and token fields are masked when not being edited; clicking a field reveals its current value. -->
 
-## Verify the Connection
+## Final Checks
 
 Once you think you've got everything set, it's not hard to test and make sure. The two best things to do are to open the Repository Viewer and to load the branch list.
 
