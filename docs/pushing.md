@@ -28,7 +28,7 @@ Further, if a descendant of a selected Instance is a script, that will be select
 
 `Script`, `LocalScript`, and `ModuleScript` Instances are what the plugin tracks. Selecting another Instance like a `Model` will include its descendants who fit into one of these 3 aforementioned class categories, but otherwise the data will be almost completely omitted (used only to maintain structure).
 
-## Selecting a Branch to Push to
+## Selecting a Branch to Push To
 
 Open the plugin's Config window. There should be a list displayed of the branches living in your desired repository. If not, click the "load branches" button.
 
@@ -36,7 +36,7 @@ Click on the text that matches the branch you want to push to, and your current 
 
 ## Filepaths and Metadata
 
-Primarily, GitSync use an attribute, `GitSyncPath`, that is assigned to every script that is included in one of the plugin's pull operations. The attribute preserves the remote destination of imported scripts for pushing in case the Instance gets moved in Studio.
+Primarily, GitSync use an attribute, `GitSyncPath`, that is assigned to every script that is included in one of the plugin's pull operations. The attribute preserves the remote destination of imported scripts for pushing and pulling in case the Instance gets moved in Studio.
 
 When that attribute isn't present, the plugin falls back to the Roblox Studio hierarchy, and files are stored as `SERVICE_ANCESTOR/PATH_TO_MY_SCRIPT.lua`.
 
@@ -56,6 +56,6 @@ As described earlier in the "Selecting Scripts to Push" section, you can choose 
 
 Once you're satisfied, click the push button and click "confirm."
 
-GitSync does batch pushing, and it either uploads or updates/overwrites files in the remote repository. The operation is immediately reversible via `git revert HEAD` if it comes down to it.
+GitSync does batch pushing, and it either uploads or updates/overwrites files in the remote repository. The operation is immediately reversible via `git revert <your-commit-hash>` if it comes down to it.
 
 If you have issues, check out <button class="nav-guide" style="color: var(--theme-accent);" data-highlight-pages="troubleshooting">Troubleshooting</button>.

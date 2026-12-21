@@ -4,9 +4,9 @@
 
     (0) - Note about different pull modes
 
-    (1) - How to select pull destination(s)
+    (1) - How to select where to pull from
 
-    (2) - How to select branch to pull from
+    (2) - How to select pull destination(s)
 
     (3) - How to pull
  -->
@@ -17,54 +17,30 @@ There are 2 ways to pull from a repository using GitSync: "pull selected," and "
 
 And they have some major differences.
 
-> **Pull Selected**
->
-> - The [PLACEHOLDER FIND WHICH SHAPE IT IS] button in the Menu window
->
-> - Pulls existing selected scripts from GitHub
->
-> - Overwrites current Studio source code
-
-> **Pull Directory**
->
-> - The [PLACEHOLDER FIND WHAT SHAPE IT IS] button in the Repository Viewer window.
->
-> - Pulls currently viewed directory in Repository Viewer from GitHub
->
-> - Creates new Instances rather than overwriting script content
+| **Pull Selected** | **Pull Directory** |
+| --- | --- |
+| The down arrow button in the Menu window | The cloud arrow button in the Repository Viewer window |
+| Pulls existing selected scripts from GitHub | Pulls currently viewed directory in Repository Viewer from GitHub |
+| Overwrites current Studio source code | Creates new Instances rather than overwriting script content |
 
 ## Selecting Your Source
 
+When you pull, the relevant data for the source are the repository, the branch, and the file path. For either method of pulling, you will need to set these things intentionally. Setting the repository is covered in <button class="nav-guide" style="color: var(--theme-accent);" data-highlight-pages="plugin-setup">Plugin Setup</button>. Setting the branch is as easy as opening the plugin's Config window, ensuring branches are loaded, and clicking one of the branch-name buttons that are displayed. Details regarding the file path handling are covered below.
+
+If you're pulling **selected scripts**, you select your source by selecting scripts in Roblox Studio's Explorer widget. The corresponding scripts in the remote will be matched to them, either automatically (according to Studio hierarchy) or according to the `GitSyncPath` attribute (assigned to scripts and preserves the remote destination of imported scripts for pushing and pulling).
+
+If you're pulling a **directory**, you need to open <button class="nav-guide" style="color: var(--theme-accent);" data-highlight-pages="repository-viewer">Repository Viewer</button> by clicking the folder button in the Menu window, and navigate to the directory you want to pull.
 
 ## Choosing Your Destination
 
+For pulling **selected scripts**, you select your destination in selecting your source, because you are essentially updating scripts that already exist.
+
+When you're pulling **directories**, things are (once again) a little different. Your destination is either the one Instance you have selected in Studio Explorer, or `game` if it has none. If you have more than one Instance selected, the operation will not go through. If the destination is `game`, then the contents of folders that have the same names as services like `Workspace` and `Lighting` will be autonomously parented to those Services.
 
 ## Commencing the Pull
 
+Once you've selected your source and destination properly, all that's left to do is hit the magic button.
 
+For pulling **selected**, that button is the "down arrow" in the Menu.
 
-<!-- Compare Pull Selected in the Menu with Pull Directory in Repository Viewer. A small table can explain purpose, required selection, destination, and overwrite behavior. -->
-
-<!-- Walk through choosing the repository/branch, selecting existing Studio scripts or their ancestors, clicking Pull Selected, and confirming. -->
-
-<!-- Explain that this updates existing selected scripts instead of importing all other repository files. Source is replaced, so users should preserve local edits they intend to keep. -->
-
-<!-- Explain opening Repository Viewer, navigating into the desired folder, and clicking Pull Directory. At the repository root, the same button imports the whole repository's supported scripts. -->
-
-<!-- Explain that directory pulling creates instances rather than updating matching existing scripts, so repeating an import can create duplicates. -->
-
-<!-- Explain selecting one Studio instance as the destination, or selecting nothing to default to Workspace. Multiple selected destinations are rejected. -->
-
-<!-- Describe service-folder placement when importing from the repository root into Workspace. Include a concrete example of the resulting hierarchy. -->
-
-<!-- Explain GitSyncRepository and GitSyncPath on imported scripts. Pull Selected uses that saved association; unlinked scripts use their Studio hierarchy plus .lua. -->
-
-<!-- Explain that scripts associated with a different repository are skipped. Link to the relevant Troubleshooting entries. -->
-
-<!-- Cover .lua and .luau imports, folder structure, ScriptType metadata, and RunContext preservation. Explain the default Script class when type metadata is absent. -->
-
-<!-- Explain that Pull Selected rejects conflicting ScriptType metadata rather than changing the class of an existing instance. -->
-
-## Final Checks
-
-<!-- Explain checking the imported instances or updated source, the selected branch, and Studio's Output. Link to Troubleshooting for duplicates, missing files, and type mismatches. -->
+For pulling **directories**, that button is the "cloud + down arrow" in the Repository Viewer.
