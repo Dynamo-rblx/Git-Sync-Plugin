@@ -1,5 +1,4 @@
 ---
-title: GitSync Troubleshooting
 description: Troubleshoot issues for the native Studio-GitHub integration tool.
 ---
 
