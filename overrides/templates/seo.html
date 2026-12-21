@@ -1,0 +1,66 @@
+{% set title = page.meta.title or page.title or config.site_name %}
+{% set description = page.meta.description or config.site_description %}
+{% set social_title = config.site_name %}
+{% if page.meta.title %}
+  {% set social_title = page.meta.title %}
+{% elif page.title and not page.is_homepage %}
+  {% set social_title = page.title ~ ' — ' ~ config.site_name %}
+{% endif %}
+
+{% set image = page.meta.image %}
+{% set site_url = config.site_url or '' %}
+{% if not image and site_url.startswith(('http://', 'https://')) and '127.0.0.1' not in site_url and 'localhost' not in site_url %}
+  {% set image = site_url.rstrip('/') ~ '/assets/GitSyncBanner.png' %}
+{% endif %}
+
+<title>{{ title | e }}</title>
+{% if description %}
+  <meta name="description" content="{{ description | e }}">
+{% endif %}
+{% if page.meta.keywords %}
+  <meta name="keywords" content="{{ page.meta.keywords | e }}">
+{% endif %}
+{% set author = page.meta.author or config.site_author %}
+{% if author %}
+  <meta name="author" content="{{ author | e }}">
+{% endif %}
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ config.site_name | e }}">
+<meta property="og:title" content="{{ social_title | e }}">
+<meta name="twitter:title" content="{{ social_title | e }}">
+{% if description %}
+  <meta property="og:description" content="{{ description | e }}">
+  <meta name="twitter:description" content="{{ description | e }}">
+{% endif %}
+{% if page.canonical_url %}
+  <link rel="canonical" href="{{ page.canonical_url | e }}">
+  <meta property="og:url" content="{{ page.canonical_url | e }}">
+{% endif %}
+{% if image %}
+  <meta property="og:image" content="{{ image | e }}">
+  <meta name="twitter:image" content="{{ image | e }}">
+{% endif %}
+
+{% if page.meta.title and page.meta.description %}
+  {% set article = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    'headline': page.meta.title,
+    'url': page.canonical_url,
+    'description': page.meta.description
+  } %}
+  {% if page.meta.author %}
+    {% set unused = article.update({'author': {'@type': 'Person', 'name': page.meta.author}}) %}
+  {% endif %}
+  {% if page.meta.date %}
+    {% set unused = article.update({'datePublished': page.meta.date | string}) %}
+  {% endif %}
+  {% if page.canonical_url %}
+    {% set unused = article.update({'mainEntityOfPage': {'@type': 'WebPage', '@id': page.canonical_url}}) %}
+  {% endif %}
+  {% if page.meta.image %}
+    {% set unused = article.update({'image': {'@type': 'ImageObject', 'url': page.meta.image}}) %}
+  {% endif %}
+  <script type="application/ld+json">{{ article | tojson }}</script>
+{% endif %}
