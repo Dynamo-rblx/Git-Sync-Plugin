@@ -297,7 +297,7 @@ if game["Run Service"]:IsEdit() then
 		waiting = true
 		mouse.Icon = "rbxasset://SystemCursors/Busy"
 
-		local source = (path == "") and "repository root" or path
+		local source = if (path == "") then "repository root" else path
 		local success = pcall(function()
 			if not Functions.confirm(`pull directory\n({source} → {root:GetFullName()})`) then return end
 			pullFolderButton.ImageLabel.ImageColor3 = Gitsync.Colors.Blue
