@@ -1,3 +1,8 @@
+---
+title: GitSync Troubleshooting
+description: Troubleshoot issues for the native Studio-GitHub integration tool.
+---
+
 ## DEF CON 1
 > If nothing seems to work, message <b><a href="https://devforum.roblox.com/u/roller_bott/" target="_blank" rel="noopener noreferrer">Roller_Bott</a></b> on DevForum or open a <b><a href="https://github.com/Dynamo-rblx/Git-Sync-Plugin/issues" target="_blank" rel="noopener noreferrer">GitHub Issue</a></b>
 

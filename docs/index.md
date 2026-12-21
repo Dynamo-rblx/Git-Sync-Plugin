@@ -1,3 +1,8 @@
+---
+title: GitSync Docs
+description: A native Studio plugin for interfacing with GitHub
+---
+
 ## What is GitSync?
 
 Hello, dear reader.

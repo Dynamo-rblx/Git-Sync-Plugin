@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block extrahead %}
+  {{ super() }}
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="{{ config.site_name }}" />
+  <meta
+    property="og:title"
+    content="{% if page and page.meta and page.meta.title %}{{ page.meta.title }}{% elif page and not page.is_homepage and page.title %}{{ page.title }} — {{ config.site_name }}{% else %}{{ config.site_name }}{% endif %}"
+  />
+  <meta
+    property="og:description"
+    content="{% if page and page.meta and page.meta.description %}{{ page.meta.description }}{% else %}{{ config.site_description }}{% endif %}"
+  />
+
+  {% if config.site_url and config.site_url.startswith('http') and '127.0.0.1' not in config.site_url %}
+    <meta property="og:image" content="{{ config.site_url.rstrip('/') }}/assets/GitSyncBanner.png" />
+  {% endif %}
+
+  {% if page and page.canonical_url %}
+    <meta property="og:url" content="{{ page.canonical_url }}" />
+  {% endif %}
+  <meta name="theme-color" content="{{ config.theme.accent | default('#ef4e38') }}" />
+{% endblock %}
