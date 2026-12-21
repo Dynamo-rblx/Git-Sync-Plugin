@@ -12,7 +12,7 @@
     (4) - How to push your selected code
  -->
 
-## A Quick Note
+## Before We Start
 
 I'm assuming you've already set up your plugin, have your desired repository set, and have your desired Roblox place open.
 

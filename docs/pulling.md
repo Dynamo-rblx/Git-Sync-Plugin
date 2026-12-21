@@ -44,3 +44,5 @@ Once you've selected your source and destination properly, all that's left to do
 For pulling **selected**, that button is the "down arrow" in the Menu.
 
 For pulling **directories**, that button is the "cloud + down arrow" in the Repository Viewer.
+
+If you are having problems, look into the steps described in <button class="nav-guide" style="color: var(--theme-accent);" data-highlight-pages="troubleshooting">Troubleshooting</button>.

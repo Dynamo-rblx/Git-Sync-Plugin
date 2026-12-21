@@ -1,31 +1,32 @@
-## Open Repository Viewer
+<!-- STEPS
+    Assuming you have:
+    >> Set up the plugin in your desired Roblox place
 
-<!-- Explain opening the viewer from the Menu and how it uses the configured repository and branch. Distinguish this remote browser from Studio's Explorer. -->
+    (1) - Navigating the Viewer
 
-## Browse Folders
+    (2) - Previewing Files
+ -->
 
-<!-- Explain clicking a folder to open it in the same window and using Back to return to its parent. Explain the scrolling file list and folder styling. -->
+## Before We Start
 
-## Refresh the View
+To use the Repository Viewer, you need to have the plugin set up: repository, token, and all.
 
-<!-- Explain the Refresh button and that it reloads the currently displayed directory. Describe the automatic refresh when repository settings or the selected branch change. -->
+If you haven't set it up yet, do that first by following the <button class="nav-guide" style="color: var(--theme-accent);" data-highlight-pages="plugin-setup">Plugin Setup</button> page.
 
-## Preview a Script
+## Navigating the Viewer
 
-<!-- Explain clicking a script file to open a temporary preview in Studio's script editor. -->
+To open the viewer, open GitSync's Menu window and click the "folder + magnifying glass" button in the bottom center.
 
-<!-- State clearly that editing a preview does not save changes to GitHub. The current implementation does not enforce read-only previews, and closing the preview destroys its temporary instance. -->
+What is displayed in the viewer upon opening is the contents of the root directory of the connected remote repository. Sub-directories are bold and blue, while files are plain and gray. Yes: the display is scrollable.
 
-<!-- Direct users to import scripts into their project before editing and pushing work they intend to retain. -->
+Clicking on a sub-directory will re-populate the viewer with the contents of that sub-directory. To navigate to the parent of a directory, press the left-pointing "back" arrow button in the bottom left of the repository viewer.
 
-## Pull the Current Directory
+Clicking on a file will open a preview of the file's text in a Studio text-editor window. **Editing these previews is inconsequential, as they are temporary.**
 
-<!-- Identify Pull Directory and explain that it imports the displayed directory, including descendant folders. At the root it imports the whole repository's supported scripts. -->
+The content displayed in the viewer reflects the current state of the specified repository and branch.
 
-<!-- Explain choosing one destination in Studio's Explorer, or selecting nothing for Workspace. State that directory pulls create instances and may produce duplicates. Link to Pulling. -->
+To refresh the repository viewer, click the "circular arrows" button in the bottom center of the repository viewer. When the repository is changed in Menu or the branch is changed in Config, the viewer will reset to display the contents of the root directory.
 
-## Change the Repository or Branch
+> Additionally, we already know what the cloud button on the bottom right does (pull directory). If you missed it, check out <button class="nav-guide" style="color: var(--theme-accent);" data-highlight-pages="pulling">Pulling</button>.
 
-<!-- Explain changing repository settings in Menu and the branch in Config. Describe how the viewer returns to the repository root when refreshed through those changes. -->
-
-<!-- Link to Plugin Setup, Branches, and Troubleshooting for access problems or an empty listing. -->
+If there are problems for you, try going to <button class="nav-guide" style="color: var(--theme-accent);" data-highlight-pages="troubleshooting">Troubleshooting</button>.
