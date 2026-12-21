@@ -35,7 +35,7 @@ If you're pulling a **directory**, you need to open <button class="nav-guide" st
 
 For pulling **selected scripts**, you select your destination in selecting your source, because you are essentially updating scripts that already exist.
 
-When you're pulling **directories**, things are (once again) a little different. Your destination is either the one Instance you have selected in Studio Explorer, or `game` if it has none. If you have more than one Instance selected, the operation will not go through. If the destination is `game`, then the contents of folders that have the same names as services like `Workspace` and `Lighting` will be autonomously parented to those Services.
+When you're pulling **directories**, things are (once again) a little different. Your destination is either the one Instance you have selected in Studio Explorer, or `Workspace` if it has none. If you have more than one Instance selected, the operation will not go through. If the destination is top-level, then the contents of folders that have the same names as services like `Workspace` and `Lighting` will be autonomously parented to those Services.
 
 ## Commencing the Pull
 
