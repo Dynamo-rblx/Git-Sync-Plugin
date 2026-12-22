@@ -1,7 +1,17 @@
-Be not afraid. Basically, what the license means is that you can't take this code and publish a closed-source version of the same thing.
+<img width="1104" height="580" alt="GitSyncBanner" src="https://github.com/user-attachments/assets/7fa9678e-f909-4284-807b-bc577f92bf29" />
 
-If you plan on using this code or parts of this code (large chunks of code, functions, or entire scripts (even if edited)) for a published work, then please contact me to stay in accordance with the Roblox Intellectual Property Rules: [https://create.roblox.com/docs/marketplace/intellectual-property](https://create.roblox.com/docs/production/publishing/ip-guidelines)
+---
 
-⬇️
+# GitSync
 
-"This means you should not upload content you do not own or did not get the owner's permission to use."
+GitSync is a Roblox plugin that lets developers interface with GitHub quickly and directly to maintain their projects, import code, and more. Check out the docs for more information.
+
+## Quick Links
+
+- Documentation: https://gitsyncdocs.readthedocs.io/en/latest/
+
+- DevForum: https://devforum.roblox.com/t/git-sync-plugin-the-missing-link-between-github-and-roblox-studio/
+
+- Youtube Tutorial: https://youtu.be/D3xfXaZ1Rks?si=arDj65mOEfGndLst
+
+- Asset Store: https://create.roblox.com/store/asset/138677233030370/GitSync
