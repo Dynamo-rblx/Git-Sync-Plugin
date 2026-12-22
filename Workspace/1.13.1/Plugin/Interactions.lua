@@ -1,4 +1,5 @@
 -- @ScriptType: ModuleScript
+-- @ScriptType: ModuleScript
 
 ---------------------------------------------------
 -- GLOBALS
@@ -49,16 +50,16 @@ function Interactions.pushToGitHubSequentially(pushButton, commitmsg)
 		end
 
 		local filePath = data.Object:GetAttribute("GitSyncPath") or Functions.getScriptPath(data.Object)
-		
+
 		local fileUrl = url .. Functions.encodePath(filePath)
 		local scriptWithMetadata
-		
+
 		if data["RunContext"] then
 			scriptWithMetadata = "-- @ScriptType: " .. data.Class .. "\n" .. "-- @RunContext: " .. data.RunContext.Value .. "\n" .. data.Source
 		else
 			scriptWithMetadata = "-- @ScriptType: " .. data.Class .. "\n" .. data.Source
 		end
-		
+
 		local requestBody = {
 			message = revisedcommitmsg ~= "" and revisedcommitmsg or ("Updated " .. filePath),
 			content = Functions.toBase64(scriptWithMetadata),
@@ -119,7 +120,7 @@ function Interactions.pushToGitHub(pushButton, commitmsg)
 			if remotePaths[path] then
 				warn(`Multiple scripts selected point to same remote path: {path}`)
 			end
-			
+
 			remotePaths[path] = true
 
 			local source = "-- @ScriptType: " .. data.Class .. "\n"
@@ -142,7 +143,7 @@ function Interactions.pushToGitHub(pushButton, commitmsg)
 			warn("No valid scripts selected!")
 			return
 		end
-		
+
 		----> Everybody say "Thank you YouTube! Thank you ChatGPT!"
 		----> Sequential pushing has been made obsolete. New tech is in.
 		local function request(method, endpoint, body)
@@ -165,9 +166,9 @@ function Interactions.pushToGitHub(pushButton, commitmsg)
 
 			return HttpService:JSONDecode(response.Body)
 		end
-		
+
 		local branches = request("GET", "/branches?per_page=1")
-		
+
 		----> Gotta do an init push the old fashioned way
 		if #branches == 0 then
 			Interactions.pushToGitHubSequentially(pushButton, commitmsg)
@@ -192,7 +193,7 @@ function Interactions.pushToGitHub(pushButton, commitmsg)
 			tree = tree.sha,
 			parents = {head.sha},
 		})
-		
+
 		----> Make branch point to commit
 		request("PATCH", "/git/refs/heads/" .. Functions.encodePath(branch), {
 			sha = commit.sha,
@@ -272,7 +273,7 @@ function Interactions.pullSelectedFromGitHub(pullButton, selected)
 			success = false
 			continue
 		end
-		
+
 		if not Functions.updateScript(scriptInstance, Functions.fromBase64(fileData.content)) then
 			success = false
 		end
@@ -357,7 +358,7 @@ function Interactions.getLatestCommitSHA()
 			}
 		})
 	end)
-	
+
 	if not success or not response.Success then
 		warn("Failed to get latest commit SHA: " ..(success and response.Body or tostring(response)))
 		return nil

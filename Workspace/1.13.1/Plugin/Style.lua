@@ -1,5 +1,6 @@
 -- @ScriptType: ModuleScript
 
+
 const Camera = workspace.CurrentCamera
 
 local Style = {}

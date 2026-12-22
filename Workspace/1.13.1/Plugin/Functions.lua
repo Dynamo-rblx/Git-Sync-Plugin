@@ -1,5 +1,6 @@
 -- @ScriptType: ModuleScript
 
+
 ---------------------------------------------------
 -- GLOBALS
 
@@ -45,10 +46,10 @@ function Functions.clipMetadata(source: string | Script | ModuleScript | LocalSc
 	local nextLine = true
 
 	for i, line in pairs(lines) do
-		if not (line:match("%-%- @ScriptType: (.+)") or line:match("%-%- @RunContext: (%d+)")) and nextLine then
+		if not (line:match("^%-%- @ScriptType: %a+\r?$") or line:match("^%-%- @RunContext: %d+\r?$")) and nextLine then
 			newSource = newSource.."\n"..line
 		elseif not nextLine then
-			if not line:match("%-%- @RunContext: (%d+)") then
+			if not line:match("^%-%- @RunContext: %d+\r?$") then
 				newSource = newSource.."\n"..line
 				nextLine = true
 			end
@@ -57,7 +58,7 @@ function Functions.clipMetadata(source: string | Script | ModuleScript | LocalSc
 		end
 	end
 
-	return newSource
+	return newSource:sub(2)
 end
 
 ----> Confirmation pop-up
