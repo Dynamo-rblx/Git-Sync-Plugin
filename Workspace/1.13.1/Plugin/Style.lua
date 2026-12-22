@@ -75,8 +75,12 @@ end
 function Style.addTooltip(object: UIBase, text: string)
 	local tooltip = nil
 	object.MouseEnter:Connect(function(x: number, y:number)
-		local mousePos = Vector2.new(plugin:GetMouse().X, plugin:GetMouse().Y)
+		local widget = object:FindFirstAncestorWhichIsA("DockWidgetPluginGui")
+		local mousePos = if widget then widget:GetRelativeMousePosition() else Vector2.new(plugin:GetMouse().X, plugin:GetMouse().Y)
 		tooltip = createTooltip(mousePos, text)
+		if widget then
+			tooltip.Size = UDim2.fromScale(.25, .075)
+		end
 		tooltip.Parent = object.Parent.Parent.Parent
 	end)
 
