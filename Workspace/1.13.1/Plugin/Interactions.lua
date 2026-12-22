@@ -1,6 +1,5 @@
 -- @ScriptType: ModuleScript
 
-
 ---------------------------------------------------
 -- GLOBALS
 
@@ -55,7 +54,9 @@ function Interactions.pushToGitHubSequentially(pushButton, commitmsg)
 		local scriptWithMetadata
 		
 		if data["RunContext"] then
+			scriptWithMetadata = "-- @ScriptType: " .. data.Class .. "\n" .. "-- @RunContext: " .. data.RunContext.Value .. "\n" .. data.Source
 		else
+			scriptWithMetadata = "-- @ScriptType: " .. data.Class .. "\n" .. data.Source
 		end
 		
 		local requestBody = {
@@ -121,6 +122,7 @@ function Interactions.pushToGitHub(pushButton, commitmsg)
 			
 			remotePaths[path] = true
 
+			local source = "-- @ScriptType: " .. data.Class .. "\n"
 
 			if data.RunContext then
 				source ..= "-- @RunContext: " .. data.RunContext.Value .. "\n"
@@ -335,7 +337,7 @@ function Interactions.listBranches() : {string}
 		if plugin:GetSetting(Gitsync.Settings.OUTPUTENABLED) then print("Refreshed branch list: ", branches) end
 		return branches
 	else
-		warn("Failed to list branches: " .. (if success then response.Body else tostring(response)))
+		warn("Failed to list branches: " .. success and response.Body or tostring(response))
 		return {}
 	end
 end
