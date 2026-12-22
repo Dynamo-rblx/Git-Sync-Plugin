@@ -61,9 +61,9 @@ if game["Run Service"]:IsEdit() then
 	---------------------------------------------------
 	-- GLOBALS
 	local toolbar = plugin:CreateToolbar("GitSync")
-	local mainBTN = toolbar:CreateButton("Push/Pull/Update", "Push, Pull, and Update Selected Scripts to and from GitHub", "rbxassetid://120039353796013", "F Menu")
-	local settingsBTN = toolbar:CreateButton("Settings", "Configure GitSync Settings", "rbxassetid://140418971118966", "F Config")
-	local infoBTN = toolbar:CreateButton("Info", "Help, Source Code, and more!", "rbxassetid://76424011275500", "F Info")
+	local mainBTN = toolbar:CreateButton("Push/Pull/Update", "Push, Pull, and Update Selected Scripts to and from GitHub", "rbxassetid://120039353796013", "Menu")
+	local settingsBTN = toolbar:CreateButton("Settings", "Configure GitSync Settings", "rbxassetid://140418971118966", "Config")
+	local infoBTN = toolbar:CreateButton("Info", "Help, Source Code, and more!", "rbxassetid://76424011275500", "Info")
 
 	local mouse = plugin:GetMouse()
 
