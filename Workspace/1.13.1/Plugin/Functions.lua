@@ -1,6 +1,5 @@
 -- @ScriptType: ModuleScript
 
-
 ---------------------------------------------------
 -- GLOBALS
 
@@ -239,6 +238,10 @@ function Functions.updateScript(scriptInstance, sourceCode: string): boolean
 
 	if scriptInstance:IsA("Script") and RunContext then
 		scriptInstance.RunContext = tonumber(RunContext)
+	end
+	
+	if (plugin:GetSetting("OUTPUT_ENABLED")) then
+		print(scriptInstance.Name.." updated")
 	end
 
 	return true

@@ -235,6 +235,7 @@ end
 
 ----> Pull selected scripts from GitHub (big button)
 function Interactions.pullSelectedFromGitHub(pullButton, selected)
+	local repo = plugin:GetSetting(Gitsync.Settings.REPOSITORY)
 	local scripts = {}
 
 	for _, obj in selected do
@@ -258,7 +259,7 @@ function Interactions.pullSelectedFromGitHub(pullButton, selected)
 	for scriptInstance in pairs(scripts) do
 		local repoInfo = scriptInstance:GetAttribute("GitSyncRepository")
 
-		if repoInfo and not (repoInfo:lower() == plugin:GetSetting(Gitsync.Settings.REPOSITORY):lower()) then
+		if repoInfo and not (repoInfo:lower() == repo:lower()) then
 			warn(`Skipping {scriptInstance:GetFullName()}: linked to another repository`)
 			success = false
 			continue
@@ -275,7 +276,11 @@ function Interactions.pullSelectedFromGitHub(pullButton, selected)
 
 		if not Functions.updateScript(scriptInstance, Functions.fromBase64(fileData.content)) then
 			success = false
+			continue
 		end
+
+		scriptInstance:SetAttribute("GitSyncRepository", repo)
+		scriptInstance:SetAttribute("GitSyncPath", fileData.path or path)
 	end
 
 	ChangeHistoryService:SetWaypoint("After GitHub Pull")
