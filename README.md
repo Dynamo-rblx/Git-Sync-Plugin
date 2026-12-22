@@ -10,7 +10,7 @@ GitSync is a Roblox plugin that lets developers interface with GitHub quickly an
 
 - Documentation: https://gitsyncdocs.readthedocs.io/en/latest/
 
-- DevForum: https://devforum.roblox.com/t/git-sync-plugin-the-missing-link-between-github-and-roblox-studio/
+- DevForum: [https://devforum.roblox.com/t/git-sync-plugin-the-missing-link-between-github-and-roblox-studio/](https://devforum.roblox.com/t/gitsync-plugin-big-news-for-the-missing-link-between-github-and-roblox-studio/5043371)
 
 - Youtube Tutorial: https://youtu.be/D3xfXaZ1Rks
 
