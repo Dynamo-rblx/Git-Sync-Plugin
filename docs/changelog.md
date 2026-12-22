@@ -1,3 +1,23 @@
+## v1-13-1: [December 22nd, 2026](https://devforum.roblox.com/t/gitsync-plugin-big-news-for-the-missing-link-between-github-and-roblox-studio/5043371)
+- Sequential commits are now obsolete. Batch pushing is in. What that means for you is that pushing 20 scripts now creates 1 commit instead of 20, and makes tracking changes easier.
+- Custom commit messages added. A blank text-box will refer to the old automatic commit message as a fallback (“Updated `N` scripts”). Although `N` is just the number of scripts you selected, not the actual number of scripts with documented changes.
+- Pushes use Studio script editor text. So if you have a script open, that source will be pushed. The point of this is to avoid missing local changes that haven’t been registered as part of `script.Source` yet if you’re using Drafts. The plugin pushes your local source rather than the “officially recorded” source.
+- Pulling has been split into 2 methods. One of these, existing users will find familiar. It’s called Pull Directory. It imports the directory currently being viewed in the Repository Viewer, maps the currently-selected Instance as the directory itself, and does not overwrite code. So pulling a repository’s root directory does the same thing that pull from v1-12-45 did.
+- The other pull method is called Pull Selected. It pulls the latest code from the set GitHub repository and branch based on the files that correspond with the scripts selected in Studio. It overwrites the code in these scripts, essentially updating it.
+- The confirm window for “pull directory” also now shows the source and destination for the operation.
+- Feel free to interact with empty repos!
+- Attributes `GitSyncRepository` and `GitSyncPath` are used to facilitate cleaner operations by tracking filepaths. They are assigned automatically for both kinds of pulling. You can read more about them on the docs, but basically they link scripts in studio to specific repositories and filepaths so that pull and push operations can decide whether to skip them.
+- You can have scripts with more interesting names like `---%` and `Fire "Game Started" event` now and still use the plugin to maintain them.
+- Metadata now tracks RunContext as well
+- Metadata stripping works properly. (Each metadata tag has to be on a blank line, though. Good to know if you want to add them manually.)
+- Fixed a problem with folders named after services and another problem with combining same-named scripts in different directories.
+- Failed branch creation keeps current branch selected (I know this is what you’d already expect. Bear with me.)
+- There’s only one repository viewer window now. There is a back button, and the refresh button has been moved into the widget.
+- Script/file-previewing now uses Studio’s script editor
+- Buttons have tooltips and there are icons corresponding with script-type in the Menu list now
+- Fixed issue for closing confirm window without clicking a button.
+
+
 ## v1-12-45: [January 28th, 2026](https://devforum.roblox.com/t/gitsync-update-1-12-45/4989670)
 - Bug fix: Fixed pushing for nested objects with a game Service as a name
 - Bug fix: Made initialization nicer
